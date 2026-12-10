@@ -7,7 +7,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const LINE =
-  "At 1%, my phone held a vote: 99% chose death, and the last 1% was me filibustering with a charger and no outlet.";
+  "At 1%, my phone held a vote on dying: 99% chose death, and the last 1% — me, charger in hand — filibustered.";
 
 // Gate guard: the sealed scorer accepts UTF-8 text of 1 to 140 characters,
 // not only white space. Fail loudly here rather than ship an invalid entry.

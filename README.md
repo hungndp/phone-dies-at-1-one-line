@@ -12,11 +12,11 @@ judged head to head on humour and relatability.
 
 ## The line
 
-> At 1%, my phone held a vote: 99% chose death, and the last 1% was me filibustering with a charger and no outlet.
+> At 1%, my phone held a vote on dying: 99% chose death, and the last 1% — me, charger in hand — filibustered.
 
 The percent itself is the joke: 99% of the phone votes to die, and the
-narrator is the last 1%, filibustering with a charger that has nowhere
-to plug in.
+narrator is the last 1% — the lone holdout, charger in hand,
+filibustering the result.
 
 ## How it works
 
