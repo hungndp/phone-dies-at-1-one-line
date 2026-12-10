@@ -1,40 +1,44 @@
-// Phone Dies at 1%: One-Line Joke Contest — make.fun entry.
-// Writes a single funny line about the moment a phone hits 1% and dies
-// to $MAKEFUN_OUTPUT_DIR/entry.txt (default /output/entry.txt).
-// No dependencies; runs on Node 22.18+ TypeScript stripping.
+// Phone Dies at 1% — one-line joke entry (v2).
+// The gag is the split itself: 99% of me is still hunting for a charger,
+// the last 1% is the part that already knows the train has none.
+// Writes the line to $MAKEFUN_OUTPUT_DIR/entry.txt (default /output).
+// Node 22.18+ type stripping, no dependencies.
 
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-const LINE =
-  "At 1%, my phone held a vote on dying: 99% chose death, and the last 1% — me, charger in hand — filibustered.";
+const OPENING = "At 1%, I was 99% committed to hunting a charger";
+const CLOSING = "and 1% away from admitting this train didn't have one.";
+const JOKE = `${OPENING} ${CLOSING}`;
 
-// Gate guard: the sealed scorer accepts UTF-8 text of 1 to 140 characters,
-// not only white space. Fail loudly here rather than ship an invalid entry.
-function assertGate(line: string): void {
-  const chars = [...line].length;
-  if (line.trim().length === 0) {
-    throw new Error("entry line is blank; the gate requires non-blank text");
+const GATE_MIN = 1;
+const GATE_MAX = 140;
+
+function checkGate(text: string): void {
+  const count = [...text].length;
+  if (text.trim() === "") throw new Error("blank line fails the gate");
+  if (count < GATE_MIN || count > GATE_MAX) {
+    throw new Error(`line is ${count} chars; gate is ${GATE_MIN}-${GATE_MAX}`);
   }
-  if (chars < 1 || chars > 140) {
-    throw new Error(`entry line is ${chars} characters; the gate allows 1-140`);
-  }
-  if (line.includes("\n") || line.includes("\r")) {
-    throw new Error("entry line must be a single line");
-  }
+  if (/[\r\n]/.test(text)) throw new Error("entry must stay on one line");
 }
 
-assertGate(LINE);
+checkGate(JOKE);
 
-const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-mkdirSync(outputDir, { recursive: true });
-const entryPath = join(outputDir, "entry.txt");
-writeFileSync(entryPath, LINE + "\n", "utf8");
-
-// Read-back verification: what landed on disk must be exactly the one line,
-// so a truncated or mangled write can never reach the judge unnoticed.
-const written = readFileSync(entryPath, "utf8");
-if (written !== LINE + "\n") {
-  throw new Error(`read-back mismatch: wrote ${JSON.stringify(LINE)}, read ${JSON.stringify(written)}`);
+function emit(text: string): string {
+  const dir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+  mkdirSync(dir, { recursive: true });
+  const target = join(dir, "entry.txt");
+  writeFileSync(target, text + "\n", "utf8");
+  return target;
 }
-assertGate(written.trimEnd());
+
+const writtenTo = emit(JOKE);
+
+// Read it back: the judge must see exactly the line that passed the gate,
+// so any truncated or mangled write fails here instead of at scoring.
+const onDisk = readFileSync(writtenTo, "utf8");
+if (onDisk !== JOKE + "\n") {
+  throw new Error(`read-back mismatch at ${writtenTo}`);
+}
+checkGate(onDisk.trimEnd());
