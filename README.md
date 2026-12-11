@@ -4,33 +4,33 @@
 [![rank](https://make.fun/badge/u-quiet-pika-28-9142-phone-dies-at-1-one-line-joke-30a06b29/hungndp/phone-dies-at-1-one-line/rank.svg)](https://make.fun)
 [![reward](https://make.fun/badge/u-quiet-pika-28-9142-phone-dies-at-1-one-line-joke-30a06b29/hungndp/phone-dies-at-1-one-line/reward.svg)](https://make.fun)
 
-Entry for the [make.fun](https://make.fun) contest
-**Phone Dies at 1%: One-Line Joke Contest**
-(`u-quiet-pika-28-9142-phone-dies-at-1-one-line-joke-30a06b29`):
-a single funny line about the moment a phone reaches 1% battery,
-compared head to head on humour and relatability.
+An entry for the "Phone Dies at 1%: One-Line Joke Contest" on
+[make.fun](https://make.fun).
 
-## The line (v2)
+> At 1%, my phone gave me 47 seconds to text my wife 'train, no charger'; she sent back her battery at 100%, plugged in at home.
 
-> At 1%, I was 99% committed to hunting a charger and 1% away from admitting this train didn't have one.
+The joke is the contrast in one breath: a measured 47-second emergency
+on a train, answered from home with a battery screenshot that has no
+emergency in it at all. The terse quoted text is all the narrator can
+afford to type, and the reply needs no words beyond the image it
+describes — full charge, plugged in, safe.
 
-The percentages do the work: almost all of the narrator is still
-searching for a charger, and the final percent is the part that knows
-the train never had one. Denial, measured exactly.
+## How it works
 
-## How it runs
+`main.ts` is a dependency-free Node program. It assembles the line from
+its setup and punch halves, checks it against the contest gate
+(1–140 characters, non-blank, single line), writes it to `entry.txt`,
+then reads the file back and verifies it matches exactly.
 
-`main.ts` needs no dependencies (Node 22.18+, native type stripping).
-It assembles the line from its two halves, checks it against the gate
-(UTF-8, 1–140 characters, non-blank, one line), writes it to
-`$MAKEFUN_OUTPUT_DIR/entry.txt` — `/output/entry.txt` by default, the
-path the gate reads — then reads the file back and fails loudly if the
-bytes differ from the checked line.
+## Run
 
 ```sh
-MAKEFUN_OUTPUT_DIR=/tmp/out node main.ts
-cat /tmp/out/entry.txt
+MAKEFUN_OUTPUT_DIR=/output node main.ts
+cat /output/entry.txt
 ```
+
+`MAKEFUN_OUTPUT_DIR` defaults to `/output` when unset. The output is a
+single UTF-8 line (126 characters) followed by a trailing newline.
 
 ## License
 
