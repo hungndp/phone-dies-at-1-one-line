@@ -1,11 +1,11 @@
-// Phone Dies at 1% — one-line joke entry (v3)
+// Phone Dies at 1% — one-line joke entry (vNext)
 //
-// The joke is a tiny domestic contrast. A dying phone on a train buys
-// its owner just enough time for one terse, practical text home, and
-// the reply that comes back is a screenshot of complete safety: a full
-// battery, plugged in, at home. The 47 seconds make the panic concrete
-// and countable, while the final image lands the punchline without
-// needing any explanation after it.
+// The phone narrates its own death. At 1% it can offer Linh a measured
+// 47-second window to find a charger, and she spends 46 of those seconds
+// photographing her own battery at a smug, plugged-in 100%. The arithmetic
+// is the punchline: nearly the whole rescue window burned on evidence
+// that no rescue was coming, and the final words land on the charger
+// she never had to look for.
 //
 // Output contract (from the competition rules): write a single UTF-8
 // line to entry.txt inside $MAKEFUN_OUTPUT_DIR (default /output),
@@ -14,12 +14,11 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-// The setup is the emergency: a measured 47-second window and the
-// shortest useful message that fits inside it. The punch is the reply
-// from home, where none of that urgency exists at all.
-const SETUP =
-  "At 1%, my phone gave me 47 seconds to text my wife 'train, no charger';";
-const PUNCH = "she sent back her battery at 100%, plugged in at home.";
+// Setup: the dying phone grants a counted rescue window. Punch: Linh
+// spends all but one second of it documenting her own full battery.
+const SETUP = "I'm at 1%, so I gave Linh 47 seconds to find a charger;";
+const PUNCH =
+  "she used 46 to photograph her own battery at 100%, plugged in.";
 
 const LINE = `${SETUP} ${PUNCH}`;
 
@@ -48,8 +47,6 @@ function main(): void {
   const outPath = join(outDir, "entry.txt");
   writeFileSync(outPath, LINE + "\n", "utf8");
 
-  // Read back what actually landed on disk and verify it round-trips
-  // to exactly the intended single line, still inside the gate.
   const written = readFileSync(outPath, "utf8");
   const readBack = written.endsWith("\n") ? written.slice(0, -1) : written;
   assertGate(readBack);

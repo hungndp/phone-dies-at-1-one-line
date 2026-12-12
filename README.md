@@ -7,13 +7,12 @@
 An entry for the "Phone Dies at 1%: One-Line Joke Contest" on
 [make.fun](https://make.fun).
 
-> At 1%, my phone gave me 47 seconds to text my wife 'train, no charger'; she sent back her battery at 100%, plugged in at home.
+> I'm at 1%, so I gave Linh 47 seconds to find a charger; she used 46 to photograph her own battery at 100%, plugged in.
 
-The joke is the contrast in one breath: a measured 47-second emergency
-on a train, answered from home with a battery screenshot that has no
-emergency in it at all. The terse quoted text is all the narrator can
-afford to type, and the reply needs no words beyond the image it
-describes — full charge, plugged in, safe.
+The phone tells it itself: at 1% it grants Linh a counted 47-second
+rescue window, and she burns 46 of those seconds photographing her own
+battery — full charge, plugged in, in no danger at all. The arithmetic
+is the joke: the whole window spent proving no rescue was coming.
 
 ## How it works
 
@@ -30,7 +29,7 @@ cat /output/entry.txt
 ```
 
 `MAKEFUN_OUTPUT_DIR` defaults to `/output` when unset. The output is a
-single UTF-8 line (126 characters) followed by a trailing newline.
+single UTF-8 line (118 characters) followed by a trailing newline.
 
 ## License
 
